@@ -29,7 +29,6 @@ public class RepuestoController {
         this.repo = new RepuestoRepositoryImpl();
     }
 
-    // Controles del formulario
     @FXML private TextField txtDescripcion;
     @FXML private TextField txtAnio;
     @FXML private TextField txtPrecio;
@@ -44,7 +43,6 @@ public class RepuestoController {
     @FXML private Button btnEliminar;
     @FXML private TextField txtBuscarId;
 
-    // Controles de la tabla
     @FXML private TableView<Repuesto> tableRepuestos;
     @FXML private TableColumn<Repuesto, Number> colId;
     @FXML private TableColumn<Repuesto, String> colTipo;
