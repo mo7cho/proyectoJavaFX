@@ -97,7 +97,6 @@ public class RepuestoDaoImpl implements RepuestoDao {
         }
     }
 
-    // Convierte una fila en Filtro o Neumatico según la columna TIPO
     private Repuesto mapear(ResultSet rs) throws SQLException {
         long id = rs.getLong("id");
         String tipo = rs.getString("tipo");
@@ -118,7 +117,6 @@ public class RepuestoDaoImpl implements RepuestoDao {
         throw new IllegalArgumentException("Tipo de repuesto desconocido en la BD: " + tipo);
     }
 
-    // Parámetros 1 a 9, compartidos por INSERT y UPDATE
     private void llenarParametros(PreparedStatement ps, Repuesto r) throws SQLException {
         ps.setInt(2, r.isEsOriginal() ? 1 : 0);
         ps.setString(3, r.getDescripcion());
