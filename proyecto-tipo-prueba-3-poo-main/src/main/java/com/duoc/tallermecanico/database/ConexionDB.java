@@ -57,7 +57,6 @@ public class ConexionDB {
     }
 
     private static void eliminarTablaRepuestos() {
-        // PURGE evita que la tabla quede en la papelera de reciclaje de Oracle
         String DDL = "DROP TABLE repuestos PURGE";
         try (
                 Connection con = ConexionDB.obtenerConexion();
@@ -66,7 +65,6 @@ public class ConexionDB {
             st.execute(DDL);
             System.out.println("Exito al eliminar Tabla de repuestos");
         } catch (SQLException ex) {
-            // Si la tabla no existía previamente, Oracle lanzará ORA-00942
             System.out.println("Aviso al eliminar Tabla repuestos: " + ex.getMessage());
         }
     }
