@@ -18,7 +18,6 @@ public abstract class Repuesto {
         this.setPrecio(precio);
     }
 
-    // Campo calculado: NO se persiste en la BD
     public String getCompatibilidad() {
         return anioModeloCompatible < 2010 ? "Vehículo Antiguo" : "Vehículo Moderno";
     }
