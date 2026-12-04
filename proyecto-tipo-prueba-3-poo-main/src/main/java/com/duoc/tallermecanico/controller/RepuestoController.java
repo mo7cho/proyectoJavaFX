@@ -76,7 +76,6 @@ public class RepuestoController {
         modoNuevo();
     }
 
-    // Cambia etiquetas y opciones del ComboBox según el tipo elegido
     private void actualizarOpciones(String tipo) {
         if (TIPO_FILTRO.equals(tipo)) {
             lblOpcion.setText("Tipo de filtro:");
@@ -117,7 +116,6 @@ public class RepuestoController {
             return new SimpleStringProperty("");
         });
 
-        // Campo calculado: no se persiste en la BD
         colCompatibilidad.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getCompatibilidad()));
     }
 
@@ -166,8 +164,6 @@ public class RepuestoController {
         actualizarOpciones(cmbTipoRepuesto.getValue());
         modoNuevo();
     }
-
-    // ---------- CRUD ----------
 
     @FXML
     public void crearRepuesto() {
@@ -223,7 +219,6 @@ public class RepuestoController {
         }
     }
 
-    // Mostrar por ID
     @FXML
     public void buscarPorId() {
         long id;
@@ -240,7 +235,7 @@ public class RepuestoController {
                 mostrarAlerta(Alert.AlertType.INFORMATION, "Sin resultados", "No existe un repuesto con ID " + id + ".");
                 return;
             }
-            // Si está en la tabla, se selecciona (el listener carga el formulario)
+
             for (Repuesto r : tableRepuestos.getItems()) {
                 if (r.getId() == id) {
                     tableRepuestos.getSelectionModel().select(r);
@@ -253,9 +248,6 @@ public class RepuestoController {
         }
     }
 
-    // ---------- Validación y utilidades ----------
-
-    // Valida el formulario y arma el objeto. Devuelve null si algo falla (ya mostró la alerta).
     private Repuesto construirDesdeFormulario(long id) {
         String error = validarFormulario();
         if (!error.isEmpty()) {
@@ -275,7 +267,6 @@ public class RepuestoController {
             }
             return new Neumatico(id, original, descripcion, anio, precio, especifico, opcion);
         } catch (IllegalArgumentException e) {
-            // Validación del modelo (setters)
             mostrarAlerta(Alert.AlertType.WARNING, "Datos inválidos", e.getMessage());
             return null;
         }
