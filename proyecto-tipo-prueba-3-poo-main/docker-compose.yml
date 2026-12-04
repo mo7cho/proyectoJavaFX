@@ -1,0 +1,21 @@
+services:
+  postgres-db:
+    image: postgres:latest
+    container_name: postgres-javafx
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: TuPassword123
+      POSTGRES_DB: mi_base_javafx
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d mi_base_javafx"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres-data:
